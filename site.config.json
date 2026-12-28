@@ -1,0 +1,400 @@
+{
+  "credit": {
+    "show": true,
+    "name": "Ilyass Badreddine",
+    "whatsapp": "+212701146769"
+  },
+  "name": {
+    "fr": "Farha",
+    "en": "Farha",
+    "ar": "فرحة"
+  },
+  "phone": "+212 701 146 769",
+  "whatsappNumber": "+212701146769",
+  "address": {
+    "fr": "8 rue des Brodeurs (adresse fictive)",
+    "en": "8 Embroiderers Street (made-up address)",
+    "ar": "8 زنقة الطرازين (عنوان خيالي)"
+  },
+  "holdDays": 3,
+  "outfits": [
+    {
+      "id": "caftan",
+      "for": "women",
+      "name": {
+        "fr": "Caftan royal brodé",
+        "en": "Embroidered royal caftan",
+        "ar": "قفطان ملكي مطرز"
+      },
+      "price": 500,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "start": [
+        "mdamma"
+      ],
+      "colors": [
+        {
+          "id": "vert",
+          "hex": "#14503a",
+          "name": {
+            "fr": "Vert émeraude",
+            "en": "Emerald green",
+            "ar": "أخضر زمردي"
+          },
+          "photo": "caftan-vert"
+        },
+        {
+          "id": "bleu",
+          "hex": "#1f3f9e",
+          "name": {
+            "fr": "Bleu royal",
+            "en": "Royal blue",
+            "ar": "أزرق ملكي"
+          },
+          "photo": "caftan-bleu"
+        },
+        {
+          "id": "bordeaux",
+          "hex": "#7d1220",
+          "name": {
+            "fr": "Bordeaux",
+            "en": "Burgundy",
+            "ar": "عنابي"
+          },
+          "photo": "caftan-bordeaux"
+        },
+        {
+          "id": "ivoire",
+          "hex": "#efe6d2",
+          "name": {
+            "fr": "Ivoire",
+            "en": "Ivory",
+            "ar": "عاجي"
+          },
+          "photo": "caftan-ivoire"
+        }
+      ]
+    },
+    {
+      "id": "velours",
+      "for": "women",
+      "name": {
+        "fr": "Caftan velours nuit",
+        "en": "Midnight velvet caftan",
+        "ar": "قفطان المخمل الليلي"
+      },
+      "price": 500,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "photo": "velours"
+    },
+    {
+      "id": "mariee",
+      "for": "women",
+      "name": {
+        "fr": "Robe de mariée Perle",
+        "en": "Pearl wedding gown",
+        "ar": "فستان العروس اللؤلؤي"
+      },
+      "price": 1500,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "photo": "mariee"
+    },
+    {
+      "id": "costume",
+      "for": "men",
+      "name": {
+        "fr": "Costume de cérémonie",
+        "en": "Ceremony suit",
+        "ar": "بدلة المناسبات"
+      },
+      "price": 300,
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "start": [
+        "pantalon",
+        "chemise",
+        "cravate"
+      ],
+      "colors": [
+        {
+          "id": "marine",
+          "hex": "#1c2740",
+          "name": {
+            "fr": "Bleu marine",
+            "en": "Navy",
+            "ar": "أزرق داكن"
+          },
+          "photo": "costume-marine"
+        },
+        {
+          "id": "noir",
+          "hex": "#171717",
+          "name": {
+            "fr": "Noir",
+            "en": "Black",
+            "ar": "أسود"
+          },
+          "photo": "costume-noir"
+        },
+        {
+          "id": "gris",
+          "hex": "#4a4a4c",
+          "name": {
+            "fr": "Gris anthracite",
+            "en": "Charcoal grey",
+            "ar": "رمادي غامق"
+          },
+          "photo": "costume-gris"
+        },
+        {
+          "id": "camel",
+          "hex": "#b08455",
+          "name": {
+            "fr": "Camel",
+            "en": "Camel",
+            "ar": "بلون الجمل"
+          },
+          "photo": "costume-camel"
+        }
+      ]
+    },
+    {
+      "id": "jabador",
+      "for": "men",
+      "group": "jabador",
+      "name": {
+        "fr": "Jabador brodé",
+        "en": "Embroidered jabador",
+        "ar": "جابادور مطرز"
+      },
+      "price": 250,
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        {
+          "id": "blanc",
+          "hex": "#f4f3ef",
+          "name": {
+            "fr": "Blanc",
+            "en": "White",
+            "ar": "أبيض"
+          },
+          "photo": "jabador-blanc"
+        },
+        {
+          "id": "marine",
+          "hex": "#1b2a4a",
+          "name": {
+            "fr": "Bleu marine",
+            "en": "Navy",
+            "ar": "أزرق داكن"
+          },
+          "photo": "jabador-marine"
+        },
+        {
+          "id": "sable",
+          "hex": "#d6c7ab",
+          "name": {
+            "fr": "Sable",
+            "en": "Sand",
+            "ar": "رملي"
+          },
+          "photo": "jabador-sable"
+        },
+        {
+          "id": "noir",
+          "hex": "#171717",
+          "name": {
+            "fr": "Noir",
+            "en": "Black",
+            "ar": "أسود"
+          },
+          "photo": "jabador-noir"
+        }
+      ]
+    },
+    {
+      "id": "smoking",
+      "for": "men",
+      "name": {
+        "fr": "Veste de smoking bleu nuit",
+        "en": "Midnight blue tuxedo jacket",
+        "ar": "جاكيت سموكينغ أزرق ليلي"
+      },
+      "price": 300,
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "photo": "smoking"
+    }
+  ],
+  "pieces": [
+    {
+      "id": "pantalon",
+      "for": "men",
+      "name": {
+        "fr": "Pantalon",
+        "en": "Trousers",
+        "ar": "سروال"
+      },
+      "price": 100,
+      "full": true
+    },
+    {
+      "id": "chemise",
+      "for": "men",
+      "name": {
+        "fr": "Chemise",
+        "en": "Shirt",
+        "ar": "قميص"
+      },
+      "price": 50,
+      "full": true
+    },
+    {
+      "id": "cravate",
+      "for": "men",
+      "name": {
+        "fr": "Cravate ou nœud papillon",
+        "en": "Tie or bow tie",
+        "ar": "ربطة عنق أو فراشة"
+      },
+      "price": 30,
+      "full": true
+    },
+    {
+      "id": "gilet",
+      "for": "men",
+      "name": {
+        "fr": "Gilet",
+        "en": "Waistcoat",
+        "ar": "صدرية"
+      },
+      "price": 60,
+      "full": false
+    },
+    {
+      "id": "souliers",
+      "for": "men",
+      "name": {
+        "fr": "Chaussures",
+        "en": "Shoes",
+        "ar": "حذاء"
+      },
+      "price": 80,
+      "full": true
+    },
+    {
+      "id": "belgha",
+      "for": "jabador",
+      "name": {
+        "fr": "Belgha (babouches)",
+        "en": "Belgha (slippers)",
+        "ar": "بلغة"
+      },
+      "price": 60,
+      "full": true
+    },
+    {
+      "id": "selham",
+      "for": "jabador",
+      "name": {
+        "fr": "Selham (cape)",
+        "en": "Selham (cloak)",
+        "ar": "سلهام"
+      },
+      "price": 150,
+      "full": true
+    },
+    {
+      "id": "mdamma",
+      "for": "women",
+      "name": {
+        "fr": "Ceinture mdamma",
+        "en": "Mdamma belt",
+        "ar": "مضمة"
+      },
+      "price": 100,
+      "full": true
+    },
+    {
+      "id": "taj",
+      "for": "women",
+      "name": {
+        "fr": "Couronne (taj)",
+        "en": "Crown (taj)",
+        "ar": "تاج"
+      },
+      "price": 120,
+      "full": true
+    },
+    {
+      "id": "bijoux",
+      "for": "women",
+      "name": {
+        "fr": "Parure de bijoux",
+        "en": "Jewellery set",
+        "ar": "طقم مجوهرات"
+      },
+      "price": 150,
+      "full": true
+    },
+    {
+      "id": "cherbil",
+      "for": "women",
+      "name": {
+        "fr": "Cherbil (babouches brodées)",
+        "en": "Cherbil (embroidered slippers)",
+        "ar": "شربيل"
+      },
+      "price": 60,
+      "full": true
+    },
+    {
+      "id": "negafa",
+      "for": "women",
+      "name": {
+        "fr": "Habillage par une negafa",
+        "en": "Dressing by a negafa",
+        "ar": "تلبيس من طرف النكافة"
+      },
+      "price": 500,
+      "full": false
+    },
+    {
+      "id": "livraison",
+      "for": "all",
+      "name": {
+        "fr": "Livraison et retour",
+        "en": "Delivery and return",
+        "ar": "التوصيل والإرجاع"
+      },
+      "price": 50,
+      "full": false
+    }
+  ]
+}
