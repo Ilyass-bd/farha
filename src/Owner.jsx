@@ -17,6 +17,7 @@ export default function Owner({ t, lang, tools }) {
     try {
       const reply = await api('rentals')
       if (reply.status === 401) { setKey(''); setError(t.wrong); return }
+      if (reply.status === 429) { setKey(''); setError(t.lockedOut); return }
       if (!reply.ok) throw new Error()
       setList(await reply.json())
       setError('')
