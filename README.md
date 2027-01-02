@@ -13,6 +13,17 @@ Live: https://farha.ilyass-bd.workers.dev
 Everything is in `site.config.json`: name, phone, address, outfits, prices, sizes, the extra `pieces` (trousers, belt, delivery…) and `holdDays`.
 Photos go in `public/photos` (the name must match the outfit's `photo`, or each colour's `photo` under `colors`). Set `credit.show` to `false` to remove the "site like this one" line.
 
+## Search, side menu and AI advice
+
+- **Search bar:** outfits by name, colour, or for women and men. Accents, capitals and Arabic spelling variants do not matter, and results appear while typing. What can be found is built in `src/entries.js`.
+- **Side menu:** the sections of the site, one tap away.
+- **AI advice chat:** it suggests outfits for a party and a budget, then shows the chosen one to build and book. It can only suggest what is in `site.config.json`: anything else the AI might invent is removed by the server. What it knows and its rules are in `worker/advice.js`, its texts in `src/helper-texts.js`.
+- Who the outfit is for and the budget are checked by code (`helper.wishes`), not by the AI.
+
+The chat runs on Cloudflare Workers AI and needs no key. Cloudflare's free plan includes a daily allowance **shared by all the sites of the same account**; once it is used up, the chat says it is unavailable and offers WhatsApp, and the rest of the site keeps working. On a paid plan, use above the allowance is billed. One client can ask at most 8 questions a minute and the whole site 40 (`wrangler.jsonc`).
+
+**Privacy:** what a client writes in the chat is sent to Cloudflare to get the answer. The site does not save or log it, and the chat asks clients not to write personal details.
+
 ## Run it
 ```
 npm ci

@@ -5,6 +5,12 @@ import { dayName, money, strings } from './i18n.js'
 import Request from './Request.jsx'
 import Owner from './Owner.jsx'
 import Ask from './Ask.jsx'
+import { entries } from './entries.js'
+import { common, texts } from './helper-texts.js'
+import { reveal } from './search.js'
+import Search from './Search.jsx'
+import Helper, { HelperButton } from './Helper.jsx'
+import { Drawer, MenuButton, Sidebar } from './Menu.jsx'
 
 const languages = { fr: ['FR', 'Français'], en: ['EN', 'English'], ar: ['ع', 'العربية'] }
 const read = (key) => { try { return localStorage.getItem(key) } catch { return null } }
@@ -27,6 +33,8 @@ export default function App() {
   const [busy, setBusy] = useState([])
   const [signing, setSigning] = useState(false)
   const t = strings[lang]
+  const [menu, setMenu] = useState(false)
+  const [helper, setHelper] = useState(false)
   const outfit = config.outfits.find((o) => o.id === id)
   const tomorrow = today(Date.now() + 86_400_000)
   const booked = (key) => day >= tomorrow && busy.some((b) => b.item === key && clash(b.day, day, config.holdDays))
@@ -45,6 +53,22 @@ export default function App() {
     setColor(o.colors?.[0].id)
   }
   const pickWho = (value) => { setWho(value); pick(config.outfits.find((o) => o.for === value).id) }
+  const words = texts[lang]
+  const found = entries(lang)
+  const show = (next) => { setSigning(false); setWho(config.outfits.find((o) => o.id === next).for); pick(next); reveal('outfit', 'start') }
+  const suggestion = (next) => {
+    const x = found.find((e) => e.id === next)
+    return x && { ...x, photo: `/${x.photo}`, show: () => show(next), act: { label: words.choose, run: () => show(next) } }
+  }
+  const groups = [
+    ...['women', 'men'].map((w) => ({ title: t[w], links: config.outfits.filter((o) => o.for === w).map((o) => ({ label: o.name[lang], current: id === o.id, onClick: () => show(o.id) })) })),
+    { links: [
+      { label: words.button, onClick: () => setHelper(true) },
+      { label: t.how, onClick: () => reveal('how', 'start') },
+      { label: t.open, onClick: () => reveal('find', 'start') },
+      { label: t.call, href: tel },
+    ] },
+  ]
   const pieces = piecesFor(config, outfit)
   const full = pieces.filter((p) => p.full).map((p) => p.id)
   const toggle = (piece) => setPicked(picked.includes(piece) ? picked.filter((p) => p !== piece) : [...picked, piece])
@@ -77,12 +101,16 @@ export default function App() {
 
   return (
     <>
-      <header className="wrap top">
+      <header className="wrap wide top">
+        <MenuButton label={words.menu} onClick={() => setMenu(true)} />
         <span className="brand"><img src="/logo.svg" alt="" width="32" height="32" /><span>{config.name[lang]}</span></span>
         {tools}
+        <Search lang={lang} entries={found} onPick={show} onHelp={() => setHelper(true)} />
       </header>
 
-      <main className="wrap">
+      <main className="wrap wide with-sidebar">
+        <Sidebar label={words.menu} groups={groups} />
+        <div>
         {signing ? (
           <Request t={t} lang={lang} outfit={outfit} color={color} picked={picked} day={day} setDay={setDay} taken={taken} reload={loadBusy} back={() => setSigning(false)} />
         ) : (
@@ -90,7 +118,7 @@ export default function App() {
             <div className="who" role="group" aria-label={t.whoFor}>
               {['women', 'men'].map((w) => <button key={w} aria-pressed={who === w} onClick={() => pickWho(w)}>{t[w]}</button>)}
             </div>
-            <div className="show">
+            <div className="show" id="outfit" tabIndex={-1}>
               <figure className={outfit.colors ? 'hero whole' : 'hero'} key={stockId(outfit.id, color)}>
                 <img src={`/photos/${photoOf(outfit, color)}.jpg`} alt={[outfit.name[lang], colorOf(outfit, color)?.name[lang]].filter(Boolean).join(', ')} width="800" height="1000" />
                 <figcaption><h1>{outfit.name[lang]}</h1></figcaption>
@@ -147,11 +175,11 @@ export default function App() {
 
         <img className="banner" src="/photos/broderie.jpg" alt="" width="800" height="300" loading="lazy" />
         <section className="info">
-          <div>
+          <div id="how" tabIndex={-1}>
             <h2>{t.how}</h2>
             <ol>{[t.step1, t.step2, t.step3].map((s) => <li key={s}>{s}</li>)}</ol>
           </div>
-          <div>
+          <div id="find" tabIndex={-1}>
             <h2>{t.open}</h2>
             <p>{config.address[lang]}</p>
             <div className="actions">
@@ -160,8 +188,12 @@ export default function App() {
             </div>
           </div>
         </section>
+        </div>
       </main>
-      <footer className="wrap"><p>{t.sample}</p>
+      <HelperButton lang={lang} onClick={() => setHelper(true)} />
+      <Drawer open={menu} onClose={() => setMenu(false)} label={words.menu} closeLabel={common[lang].close} groups={groups} />
+      <Helper open={helper} onClose={() => setHelper(false)} lang={lang} item={suggestion} contactUrl={(text) => whatsappUrl(config.whatsappNumber, text)} />
+      <footer className="wrap wide"><p>{t.sample}</p>
         <p>{t.photos} <a href="https://unsplash.com">Unsplash</a> · {t.aiPhotos}</p><a href="#/owner">{t.owner}</a>
         {config.credit.show && <p className="made">{t.likeIt} <a href={whatsappUrl(config.credit.whatsapp, t.likeItMessage.replace('{site}', config.name[lang]))} target="_blank" rel="noreferrer"><span><bdi>{config.credit.name}</bdi> · WhatsApp</span></a></p>}</footer>
     </>

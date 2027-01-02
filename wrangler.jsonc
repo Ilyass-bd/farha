@@ -5,5 +5,12 @@
   "compatibility_date": "2026-10-01",
   "assets": { "directory": "dist", "run_worker_first": ["/api/*"] },
   // The free plan allows 10 databases, so this demo shares the barber's, in its own table. A real client gets their own.
-  "d1_databases": [{ "binding": "DB", "database_name": "nassim-barber", "database_id": "2f6909d0-8131-4076-8384-90d5a77c9752" }]
+  "d1_databases": [{ "binding": "DB", "database_name": "nassim-barber", "database_id": "2f6909d0-8131-4076-8384-90d5a77c9752" }],
+  // The advice chat (worker/advice.js). Workers AI needs no key; "remote" makes it work in "npm start" too.
+  "ai": { "binding": "AI", "remote": true },
+  // At most 8 questions a minute for one client and 40 for the whole site.
+  "ratelimits": [
+    { "name": "CLIENT_LIMIT", "namespace_id": "4381", "simple": { "limit": 8, "period": 60 } },
+    { "name": "SHOP_LIMIT", "namespace_id": "4382", "simple": { "limit": 40, "period": 60 } }
+  ]
 }

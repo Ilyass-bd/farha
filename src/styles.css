@@ -130,3 +130,17 @@ footer a, .ownerhead a, .signin p a { min-height: 44px; display: inline-flex; al
   .hero { animation: show .35s ease-out; }
   @keyframes show { from { opacity: 0; } }
 }
+
+/* Search bar, side menu and advice chat: their colours and place on this site. */
+:root { --h-bg: var(--bg); --h-card: var(--paper); --h-ink: var(--ink); --h-muted: var(--soft); --h-soft: var(--line); --h-button: var(--gold); --h-button-ink: var(--on-gold); --h-radius: 14px; }
+.menu-group h2, .helper h2 { font-size: 1.15rem; margin: 0 0 .3rem; }
+.top .brand { margin-inline-end: auto; }
+.top .menu-button { margin-inline: -10px -4px; }
+@media (min-width: 64rem) {
+  .wide { width: min(1240px, 100% - 3rem); }
+  .top .brand { order: -2; }
+  .top .finder { order: -1; flex: 0 1 360px; }
+  .with-sidebar { gap: 2rem; max-width: none; }
+  .with-sidebar .wrap { width: 100%; }
+  .sidebar { margin-inline-start: 0; }
+}

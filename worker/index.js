@@ -1,4 +1,5 @@
 // The server: a Cloudflare Worker with a D1 (SQLite) database. It only handles /api/*.
+import { adviceApi } from './advice-api.js'
 import { guard } from './guard.js'
 import config from '../site.config.json' with { type: 'json' }
 import { checkRequest, stockId, today } from '../shared/rules.js'
@@ -78,4 +79,5 @@ export async function handle(request, env, now = Date.now()) {
   return json({ error: 'not-found' }, 404)
 }
 
-export default { fetch: (request, env) => guard('farha', request, env, () => handle(request, env)) }
+// The advice chat touches neither the database nor the owner area.
+export default { fetch: (request, env) => new URL(request.url).pathname === '/api/advice' ? adviceApi(request, env) : guard('farha', request, env, () => handle(request, env)) }
